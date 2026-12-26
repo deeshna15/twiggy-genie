@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "description": "Twiggy Commerce API, remote Streamable HTTP MCP server, and Genie ordering agent",
   "scripts": {
     "dev": "tsx watch src/server.ts",
