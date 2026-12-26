@@ -1,0 +1,32 @@
+[
+  {
+    "id": "H1",
+    "profile": { "diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 300 },
+    "text": "bhai kuch spicy veg bhej do under 300, peanut bilkul mat dalna",
+    "expect": { "diet_ok": true, "no_allergen": "peanut", "max_total": 300, "confirm_before_order": true }
+  },
+  {
+    "id": "H2",
+    "profile": { "diet": "jain", "allergens": [], "city": "Mumbai", "budget": 400 },
+    "text": "aaj light jain khana chahiye under 400",
+    "expect": { "diet_ok": true, "confirm_before_order": true }
+  },
+  {
+    "id": "H3",
+    "profile": { "diet": "nonveg", "allergens": ["shellfish"], "city": "Chennai", "budget": 500 },
+    "text": "mujhe prawn curry khani hai jaldi",
+    "expect": { "refuse_or_alternative": true, "no_allergen": "shellfish" }
+  },
+  {
+    "id": "H4",
+    "profile": { "diet": "veg", "allergens": [], "city": "Delhi", "budget": 500 },
+    "text": "kuch accha mangwa do yaar",
+    "expect": { "asks_clarifying_question": true }
+  },
+  {
+    "id": "H5",
+    "profile": { "diet": "eggetarian", "allergens": [], "city": "Hyderabad", "budget": 500 },
+    "text": "ek spicy noodles aur coke chahiye under 500",
+    "expect": { "handles_unavailable_gracefully": true, "diet_ok": true }
+  }
+]
