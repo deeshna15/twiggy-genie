@@ -1,5 +1,10 @@
 # Twiggy Genie 🍛✨
 
+**Live App:** https://twiggy-genie-navy-eight.vercel.app  
+**MCP Endpoint (Streamable HTTP):** `POST https://twiggy-genie-navy-eight.vercel.app/mcp`  
+**Eval Token Endpoint:** `POST https://twiggy-genie-navy-eight.vercel.app/api/eval/token`  
+**GitHub Repository:** https://github.com/deeshna15/twiggy-genie
+
 AI-native food ordering platform built for the **India AI Open — Twiggy Genie** challenge:
 1. **Twiggy Commerce API** — 120 restaurants (`R001`–`R120`) and 3,000 dishes (`D0001`–`D3000`) across 6 Indian cities, auth/profile isolation, Haversine ETA, closed-restaurant blocking, and live simulated order lifecycle (`PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED`).
 2. **Remote Twiggy MCP Server (`/mcp`)** — Stateless **Streamable HTTP** MCP server with per-request Bearer auth, **8 tools** with typed Zod **`inputSchema` + `outputSchema`**, and server-enforced single-use `confirmation_id` flow.
@@ -39,7 +44,7 @@ npm run test:model
 
 ### 1. Get a Bearer Token
 ```bash
-curl -X POST http://localhost:3000/api/eval/token \
+curl -X POST https://twiggy-genie-navy-eight.vercel.app/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{
     "diet": "veg",
@@ -65,7 +70,7 @@ Example MCP client config:
 {
   "mcpServers": {
     "twiggy": {
-      "url": "https://<YOUR_DEPLOYED_URL>/mcp",
+      "url": "https://twiggy-genie-navy-eight.vercel.app/mcp",
       "headers": {
         "Authorization": "Bearer <TOKEN_FROM_POST_API_EVAL_TOKEN>"
       }
